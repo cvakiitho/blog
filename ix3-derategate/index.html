@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e16">
+  <title>DerateGate | Jak rychle se nabíjí BMW iX3 Neue Klasse?</title>
+  <meta name="description" content="Prozkoumejte nabíjecí křivky BMW iX3 50 xDrive. Český test, záznam majitele, vyjádření BMW a kalkulačka času navíc na dlouhé cestě.">
+  <meta property="og:title" content="DerateGate u BMW iX3 Neue Klasse">
+  <meta property="og:description" content="Z 10 na 80 % za 21 minut, nebo za 36? Porovnejte průběhy nabíjení a spočítejte si čas navíc.">
+  <meta property="og:image" content="https://blogmann.cz/ix3-derategate/assets/ix3.jpg">
+  <meta property="og:locale" content="cs_CZ">
+  <link rel="icon" href="assets/bolt.svg">
+  <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="prehled">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><path d="m8 10.5 7-4M8 13.5l7 4"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="graph" viewBox="0 0 24 24"><path d="M3 3v18h18M7 8h4l3 5h3l4 4"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V4m0 3h10M4 12h16M4 17h13"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m10-6v6h-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<a href="#grafy" class="skip">Přejít na grafy</a>
+<header><div class="wrap top">
+  <a class="brand" href="#prehled"><img src="assets/bolt.svg" alt="" width="34" height="34">EV<span>Pulse</span></a>
+  <nav aria-label="Hlavní navigace" id="nav">
+    <a href="#prehled" aria-current="location">Přehled</a>
+    <a href="#grafy">Grafy</a>
+    <a href="#kalkulacka">Kalkulačka</a>
+    <a href="#otazky">Otázky</a>
+    <a href="#zdroje">Zdroje</a>
+  </nav>
+  <div class="actions">
+    <button id="copy"><svg><use href="#share"/></svg>Sdílet</button>
+    <button id="open-nav" class="square" aria-controls="nav" aria-expanded="false" aria-label="Nabídka"><svg><use href="#menu"/></svg></button>
+  </div>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <img class="hero-image" src="assets/ix3.jpg" width="1920" height="1280" alt="Modré BMW iX3 50 xDrive připojené k nabíjecí stanici" fetchpriority="high">
+  <div class="wrap lead">
+    <div class="kicker">BMW iX3 50 xDrive <span></span> Neue Klasse</div>
+    <h1 id="title">Derate<span>Gate</span></h1>
+    <p>Proč může nabití z 10 na 80 % trvat místo <strong>21&nbsp;minut</strong> až <strong>36&nbsp;minut</strong>? Podívejte se, jak BMW při opakovaném rychlonabíjení chrání baterii omezením výkonu.</p>
+    <div class="cta">
+      <a class="primary" href="#grafy">Prozkoumat grafy <svg><use href="#arrow"/></svg></a>
+      <span><svg><use href="#calendar"/></svg>Aktualizováno <time datetime="2026-12-14">14. 12. 2026</time></span>
+    </div>
+  </div>
+</section>
+<div class="wrap content">
+  <noscript>Pro ovládání grafů a kalkulačky prosím zapněte JavaScript. Informace o omezení najdete v <a href="#otazky">otázkách a odpovědích</a>.</noscript>
+  <section id="grafy" aria-label="Grafy nabíjení">
+    <div class="card" id="curves">
+      <div class="card-head">
+        <h2><svg><use href="#graph"/></svg>Nabíjecí křivky</h2>
+        <div class="controls">
+          <div class="switch" id="axis" role="group" aria-label="Zobrazení grafu">
+            <button aria-pressed="true">Výkon v čase</button>
+            <button aria-pressed="false">Výkon dle %</button>
+            <button aria-pressed="false">Nabití v čase</button>
+          </div>
+          <button class="square" id="expand-chart" aria-label="Zvětšit graf" title="Zvětšit graf"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="legend">
+        <button aria-pressed="true" class="normal"><i></i>Test fDrive.cz</button>
+        <button aria-pressed="true" class="limited"><i></i>Hlášené omezení</button>
+      </div>
+      <div id="plot" role="slider" tabindex="0" aria-label="Výkon nabíjení. Šipkami vyberte bod." aria-describedby="hint" aria-valuemin="0" aria-valuemax="30" aria-valuenow="15">
+        <svg id="chart" aria-hidden="true"></svg>
+        <div id="tip" aria-hidden="true"></div>
+      </div>
+      <p class="caption" id="hint">Vyberte bod myší, dotykem nebo šipkami. Modrá křivka zachycuje test z 10 na 80 %, oranžová záznam z 11 na 80 % odečtený z obrázku.</p>
+      <div class="foot">
+        <div>Zdroje <a href="#test" data-source="test">fDrive.cz</a><a href="#forum" data-source="forum">MOTOR-TALK</a></div>
+        <button id="method" aria-expanded="false" aria-controls="method-text">Metodika a data<svg><use href="#down"/></svg></button>
+      </div>
+      <div id="method-text" class="explain" hidden>
+        <p><b>Test fDrive.cz</b> proběhl na stojanu PRE s výkonem 400 kW v Praze. Používáme tabulku z testu po 80 %. Ta uvádí první hodnotu při 11 % v zaokrouhleném čase 0 minut. Celé nabíjení začalo na 10 %.</p>
+        <p><b>Záznam majitele M121</b> pochází ze 400kW stojanu u prodejce. Aplikace uvádí 30 minut, 82 kWh a průměr 160 kW. Z <a href="https://img.motor-talk.de/media/forum-beitraege/bilder/dc-ladeleistung-ladekurve-t8421179/75917957/a83c7d67-74af-4218-9dc8-61b31b40a2bc_original.jpg" target="_blank" rel="noopener">původního snímku</a> jsme po půl minutě odečetli přibližný výkon a zaokrouhlili ho na 5 kW. Čas jsme vztáhli k uvedené délce 30 minut. Rozběh a vypnutí v grafu výkonu vynecháváme. V grafu nabití doplňujeme známé krajní hodnoty 11 a 80 %.</p>
+        <p><b>Stav nabití u majitele je odhad.</b> Snímek ukazuje jen počátečních 11 a konečných 80 %. Mezi nimi rozdělujeme 69 procentních bodů podle podílu dodané energie. Počítáme plochu pod křivkou lichoběžníkovým pravidlem s nulou na obou koncích. Odhad předpokládá stejný podíl ztrát v celém průběhu a lineární vztah energie k procentům baterie.</p>
+        <p>Mezi body je přímá spojnice. Znak ≈ označuje odečet, odhad nebo mezihodnotu. Jde o dvě různá auta a podmínky. Příčinu poklesu u konkrétního vozu nelze ze snímku ověřit. Údaj 34–36 minut pochází z jiného hlášení.</p>
+        <button class="download" id="csv"><svg><use href="#download"/></svg>Stáhnout oba průběhy v CSV</button>
+        <details><summary>Tabulka hodnot</summary><div class="tables" id="tables"></div></details>
+      </div>
+    </div>
+    <div class="card compare">
+      <div class="card-head">
+        <h2><svg><use href="#bars"/></svg>Z 10 na 80 %</h2>
+        <div class="switch" id="metric" role="group" aria-label="Porovnat podle">
+          <button aria-pressed="true">Doba nabíjení</button><button aria-pressed="false">Průměrný výkon</button>
+        </div>
+      </div>
+      <div class="compare-body">
+        <div aria-live="polite"><strong class="big" id="difference"></strong><p id="interpretation"></p></div>
+        <div id="comparison"></div>
+      </div>
+      <p class="caption" id="compare-note"></p>
+      <div class="foot"><div>Zdroje <a href="#spec" data-source="spec">BMW</a><a href="#test" data-source="test">fDrive.cz</a><a href="#interview" data-source="interview">Car Maniac</a><a href="#report" data-source="report">EV Magazin</a></div></div>
+    </div>
+  </section>
+  <section id="kalkulacka" class="card">
+    <h2><svg><use href="#clock"/></svg>Kolik času ztratím na cestě?</h2>
+    <p>Počítejte se zastávkami z 10 na 80 %. Zvolte, u kolika z nich se nabíjení zpomalí.</p>
+    <div class="trip">
+      <div class="inputs">
+        <label for="stops">Počet zastávek <output for="stops" id="count"></output></label>
+        <input id="stops" type="range" min="1" max="10" value="4">
+        <label for="slow">Z toho s omezením <output for="slow" id="limited-count"></output></label>
+        <input id="slow" type="range" min="0" max="4" value="2">
+        <label for="duration">Jedna pomalejší zastávka <output for="duration" id="minutes"></output></label>
+        <input id="duration" type="range" min="21" max="40" value="35">
+        <button id="reset">Obnovit výchozí hodnoty</button>
+      </div>
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <strong class="big" id="extra"></strong>
+        <div id="totals"></div>
+      </div>
+    </div>
+    <p class="caption">Model přičítá za každou pomalejší zastávku rozdíl proti 21 minutám. Výchozích 35 minut je střed hlášeného rozmezí. BMW přesnou hranici zásahu neuvádí, počet omezených zastávek si tedy volíte sami.</p>
+    <div class="foot"><div>Zdroje <a href="#spec" data-source="spec">BMW</a><a href="#report" data-source="report">EV Magazin</a></div></div>
+  </section>
+  <section id="otazky" class="reading">
+    <h2>Otázky a odpovědi</h2>
+    <details open><summary>Co je DerateGate?</summary>
+      <p>Derating znamená řízené snížení výkonu. Jako DerateGate se označuje debata o tom, jak BMW iX3 Neue Klasse při velmi častém rychlonabíjení dočasně zpomaluje. Podle BMW tím chrání životnost článků šesté generace. Někteří majitelé kritizují hlavně to, že jim vůz důvod delší zastávky nevysvětlí. <a href="#bmw">Stanovisko BMW ČR</a> · <a href="#report">Zkušenosti řidičů</a></p>
+    </details>
+    <details><summary>Po kolika zastávkách se výkon sníží?</summary>
+      <p>BMW nezveřejnilo pevný počet nabíjení. V rozhovoru s Car Maniac uvedlo jako příklad 1 500 km se čtyřmi rychlými zastávkami bez znatelného omezení. Při okamžité cestě zpět už může výkon postupně klesat. Řidiči, kteří často jezdí dlouhé trasy a nabíjejí vysokým výkonem krátce po sobě, mají větší důvod s rezervou počítat. <a href="#interview">Rozhovor a vyjádření BMW</a></p>
+    </details>
+    <details><summary>Jak odlišit omezení od běžného poklesu výkonu?</summary>
+      <p>400 kW je špička. V pražském testu výkon klesl z 379 kW na začátku na 170 kW při 70 % a 117 kW při 80 %. Někteří majitelé popisují už kolem 65–70 % pokles na 60–70 kW. Roli hraje i teplota baterie, nastavení vozu a výkon dostupný na stojanu. Jediná hodnota diagnózu neurčí. <a href="#test">Test fDrive.cz</a> · <a href="#report">Hlášení majitelů</a> · <a href="#spec">Podmínky BMW</a></p>
+    </details>
+    <details><summary>Jak se vrátit k plnému výkonu?</summary>
+      <p>BMW ČR doporučuje po několik dní nabíjet výkonem pod 100 kW. Lze využít pomalejší stejnosměrné nabíjení (DC) i střídavý proud (AC), například doma. Podle BMW by se během několika dnů měl plný výkon obnovit. Přesnou dobu pro konkrétní auto nelze určit. <a href="#bmw">Vyjádření BMW ČR</a></p>
+    </details>
+  </section>
+  <section id="zdroje" class="reading">
+    <h2>Zdroje a podklady</h2>
+    <p>Stav k 14. prosinci 2026. Údaje se vztahují k BMW iX3 50 xDrive generace NA5. Jednotlivé případy neukazují, jak často se omezení vyskytuje v celé flotile.</p>
+    <ol>
+      <li id="spec"><a href="https://www.bmw.cz/cs/all-models/x-series/ix3/bmw-ix3.html">BMW Česká republika</a>Špička 400 kW, doba 21 minut a podmínky nabíjení.</li>
+      <li id="capacity"><a href="https://www.bmw.de/de/all-models/x-series/ix3/ix3-2025-na5-bev-technical-data.html/bmw-ix3-50-xdrive.bmw">BMW Deutschland</a>Technické údaje a využitelná kapacita 108,7 kWh.</li>
+      <li id="test"><a href="https://fdrive.cz/clanky/test-nabili-jsme-bmw-ix3-a-mame-evropsky-rekord-test-nabijeni-video-16984">fDrive.cz · 4. 7. 2026</a>Pražský test na stojanu PRE. Tabulka času a výkonu.</li>
+      <li id="forum"><a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=31#post75917957">MOTOR-TALK · 5. 12. 2026</a>Příspěvek M121 se snímkem nabíjení z 11 na 80 %.</li>
+      <li id="bmw"><a href="https://fdrive.cz/clanky/u-bmw-se-rozjizdi-velka-kauza-derategate-tyka-se-modelu-neue-klasse-18134">BMW ČR na fDrive.cz · 9. 12. 2026</a>Vyjádření českého zastoupení k ochraně baterie a obnovení výkonu.</li>
+      <li id="interview"><a href="https://www.youtube.com/watch?v=4zMh6bGi_Dw&amp;t=162s">Car Maniac · 9. 12. 2026</a>Hlášení majitele a rozhovor s BMW. Vyjádření k trasám začíná ve 24:29.</li>
+      <li id="summary"><a href="https://electricfuturenow.com/en/news/2026-12-09-car-maniac-bmw-ix3-charging-complaints">Electric Future Now · 9. 12. 2026</a>Časové značky a shrnutí rozhovoru v angličtině.</li>
+      <li id="report"><a href="https://www.evmagazin.cz/bmw-ix3-derategate-proc-zastavka-u-rychlonabijecky-naroste-z-21-na-36-minut">EV Magazin · 10. 12. 2026</a>Hlášených 34–36 minut a pokles výkonu kolem 65–70 % nabití.</li>
+    </ol>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">Nezávislý přehled bez vazby na BMW. <a href="https://newsroom.bmwgroup.com/global/asset/a224919d-45b4-42fe-88c7-4795c1527cae/P90615624_highRes_the-new-bmw-ix3-50-x">Foto © BMW Group</a><a href="#prehled">Nahoru ↑</a></div></footer>
+<dialog id="large" aria-label="Zvětšené nabíjecí křivky"></dialog>
+<div id="status" role="status"></div>
+</body>
+</html>
