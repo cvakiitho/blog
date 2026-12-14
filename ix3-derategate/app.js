@@ -2,7 +2,60 @@
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const format = value => value.toLocaleString('cs-CZ', {maximumFractionDigits: 1});
+const language = document.documentElement.lang;
+const strings = {
+  cs: {
+    owner:'Majitel', estimate:'odhad', time:'Čas nabíjení (min)', charge:'Stav baterie (%)',
+    power:'Výkon (kW)', empty:'bez dat', close:'Zavřít zvětšený graf',
+    csv:'Série;Čas (min);Stav baterie (%);Výkon (kW);Metoda;Zdroj',
+    reading:'Odečet kW z obrázku, nabití odhadnuto integrací', table:'Tabulka testu', file:'ix3-nabijeni.csv',
+    batteryHint:'Stav baterie u majitele je odhad podle dodané energie. V testu fDrive.cz jde o hodnoty z tabulky. Znak ≈ označuje přibližné hodnoty.',
+    progressHint:'Oranžová křivka je odhad podle dodané energie mezi známými 11 a 80 %. První bod fDrive.cz je v tabulce zaokrouhlen na čas 0 minut při 11 %.',
+    report:'Hlášení majitele', powerDiff:'−38 až −42 %', timeDiff:'+13 až 15 min',
+    powerText:'O tolik nižší průměrný výkon odpovídá delší zastávce oproti údaji BMW při stejném množství energie.',
+    timeText:'O tolik déle čekal řidič v případu popsaném v pořadu Car Maniac oproti času, který uvádí BMW.',
+    powerNote:'Odhad pro baterii 108,7 kWh. Přírůstek 70 % kapacity (76,09 kWh) dělíme dobou v hodinách. Nezapočítáváme ztráty ani spotřebu vozu. Šrafování ukazuje rozpětí odhadu.',
+    timeNote:'Šrafování značí rozmezí hlášených časů. Jde o jednotlivou zkušenost. BMW udává 21 minut za optimálních podmínek, fDrive.cz v jednom testu naměřil 20 minut.',
+    capacity:'Kapacita baterie', extra:'navíc', standard:'Podle BMW', trip:'Vaše cesta',
+    copied:'Odkaz zkopírován', copy:'Zkopírujte odkaz'
+  },
+  en: {
+    owner:'Owner', estimate:'estimate', time:'Charging time (min)', charge:'State of charge (%)',
+    power:'Power (kW)', empty:'no data', close:'Close enlarged chart',
+    csv:'Series;Time (min);State of charge (%);Power (kW);Method;Source',
+    reading:'Power read from screenshot and charge estimated by integration', table:'Test data table', file:'ix3-charging.csv',
+    batteryHint:'The owner’s state of charge is estimated from the energy delivered. The fDrive.cz values come from the test table. The ≈ symbol marks approximate values.',
+    progressHint:'The orange curve estimates state of charge from energy delivered between the known levels of 11% and 80%. The first fDrive.cz reading is 11% at a rounded time of 0 minutes.',
+    report:'Owner report', powerDiff:'38–42% lower', timeDiff:'+13–15 min',
+    powerText:'For the same amount of energy, the longer stop translates into this reduction in average power compared with BMW’s figure.',
+    timeText:'This is how much longer the driver featured on Car Maniac waited compared with BMW’s published charging time.',
+    powerNote:'For the 108.7 kWh battery, we divide 70% of capacity (76.09 kWh) by the time in hours. We exclude charging losses and the vehicle’s own consumption. Hatching shows the estimated range.',
+    timeNote:'Hatching shows the range of times reported by one owner. BMW quotes 21 minutes under ideal conditions. In one test, fDrive.cz measured 20 minutes.',
+    capacity:'Battery capacity', extra:'extra', standard:'BMW estimate', trip:'Your trip',
+    copied:'Link copied', copy:'Copy this link'
+  },
+  de: {
+    owner:'Fahrer', estimate:'Schätzung', time:'Ladezeit (min)', charge:'Ladestand (%)',
+    power:'Ladeleistung (kW)', empty:'keine Daten', close:'Großansicht schließen',
+    csv:'Datenreihe;Zeit (min);Ladestand (%);Leistung (kW);Methode;Quelle',
+    reading:'Leistung aus dem Bild abgelesen, Ladestand durch Integration geschätzt', table:'Messwerttabelle', file:'ix3-ladekurven.csv',
+    batteryHint:'Der Ladestand im Nutzerbericht ist anhand der zugeführten Energie geschätzt. Die Werte von fDrive.cz stammen aus der Testtabelle. Das Zeichen ≈ markiert Näherungswerte.',
+    progressHint:'Die orange Kurve zeigt den geschätzten Ladestand anhand der zugeführten Energie zwischen 11 und 80 %. Der erste Messpunkt von fDrive.cz liegt bei 11 % und einer gerundeten Zeit von 0 Minuten.',
+    report:'Nutzerbericht', powerDiff:'−38 bis −42 %', timeDiff:'+13 bis 15 min',
+    powerText:'Um so viel niedriger ist die mittlere Ladeleistung bei der längeren Ladezeit im Vergleich zur BMW-Angabe. Die Energiemenge bleibt gleich.',
+    timeText:'So viel länger als von BMW angegeben wartete der Fahrer, dessen Fall Car Maniac schildert.',
+    powerNote:'Bei einer Kapazität von 108,7 kWh teilen wir 70 % davon (76,09 kWh) durch die Ladezeit in Stunden. Ladeverluste und Eigenverbrauch bleiben unberücksichtigt. Die Schraffur zeigt die geschätzte Spanne.',
+    timeNote:'Die Schraffur zeigt die Spanne der von einem Fahrer gemeldeten Zeiten. BMW gibt 21 Minuten unter optimalen Bedingungen an. In einem Test hat fDrive.cz 20 Minuten gemessen.',
+    capacity:'Batteriekapazität', extra:'mehr', standard:'Laut BMW', trip:'Ihre Reise',
+    copied:'Link kopiert', copy:'Link kopieren'
+  }
+}[language];
+
+const percent = language === 'en' ? '%' : ' %';
+const hints = [$('#hint').textContent, strings.batteryHint, strings.progressHint];
+const expandTitle = $('#expand-chart').title;
+
+const format = value => value.toLocaleString(language, {maximumFractionDigits: 1});
 const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 const press = (button, on) => button.setAttribute('aria-pressed', String(on));
 
@@ -44,23 +97,24 @@ for (let i = 1; i < power.length; i++) {
 const owner = power.map((kw,i) => [i / 2, 11 + 69 * energy[i] / energy.at(-1), kw]).slice(1,-1);
 const series = [
   {points:test, color:'#47a4ff', name:'fDrive.cz', style:'normal', source:$('#test a').href},
-  {points:owner, color:'#ff9952', name:'Majitel', style:'limited', source:$('#forum a').href}
+  {points:owner, color:'#ff9952', name:strings.owner, style:'limited', source:$('#forum a').href}
 ];
 
 $('#tables').innerHTML = series.map(({points,name}, i) =>
-  '<table><caption>' + name + (i ? ' (odhad)' : '') +
+  '<table><caption>' + name + (i ? ' (' + strings.estimate + ')' : '') +
   '</caption><thead><tr><th>min</th><th>%</th><th>kW</th></tr></thead><tbody>' +
   points.map(row => '<tr>' + row.map(n => '<td>' + format(n) + '</td>').join('') + '</tr>').join('') +
   '</tbody></table>').join('');
 $('#csv').onclick = () => {
-  const lines = ['Série;Čas (min);Stav baterie (%);Výkon (kW);Metoda;Zdroj'];
+  const delimiter = language === 'en' ? ',' : ';';
+  const lines = [strings.csv.split(';').join(delimiter)];
   series.forEach(({points,name,source}, i) => points.forEach(row => {
-    lines.push([name,...row.map(format),i ? 'Odečet kW z obrázku, nabití odhadnuto integrací' : 'Tabulka testu',source].join(';'));
+    lines.push([name,...row.map(format),i ? strings.reading : strings.table,source].join(delimiter));
   }));
   const file = new Blob(['\ufeff' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
   const link = document.createElement('a');
   link.href = URL.createObjectURL(file);
-  link.download = 'ix3-nabijeni.csv';
+  link.download = strings.file;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
@@ -80,8 +134,8 @@ const progressPoints = [[0,11], ...owner, [30,80]];
 const visiblePoints = i => mode === 2 && i === 1 ? progressPoints : series[i].points;
 const vertical = p => mode === 2 ? p[1] : p[2];
 const axes = [
-  {min:0,max:30,step:.5,tick:5,label:'Čas nabíjení (min)',unit:' min',value:15},
-  {min:10,max:80,step:1,tick:10,label:'Stav baterie (%)',unit:' %',value:60}
+  {min:0,max:30,step:.5,tick:5,label:strings.time,unit:' min',value:15},
+  {min:10,max:80,step:1,tick:10,label:strings.charge,unit:percent,value:60}
 ];
 let layout;
 
@@ -100,7 +154,7 @@ function draw() {
   function text(px, py, value, anchor='middle') {
     parts.push('<text x="'+px+'" y="'+py+'" text-anchor="'+anchor+'">'+value+'</text>');
   }
-  text(left,12,mode === 2 ? 'Stav baterie (%)' : 'Výkon (kW)','start');
+  text(left,12,mode === 2 ? strings.charge : strings.power,'start');
   for (let kw = 0; kw <= maxY; kw += maxY/4) {
     const row = y(kw);
     text(left - 9, row + 4, kw,'end');
@@ -151,14 +205,14 @@ function selectValue(value) {
     const points = visiblePoints(i);
     if (!enabled[i]) return;
     const point = interpolate(points,value);
-    let reading = 'bez dat';
+    let reading = strings.empty;
     if (point) {
       const cy = y(point.value);
       heights.push(cy);
       markup += '<circle cx="'+px+'" cy="'+cy+'" r="11" fill="'+color+'" fill-opacity=".2"/>' +
         '<circle cx="'+px+'" cy="'+cy+'" r="5" stroke="#101823" stroke-width="2" fill="'+color+'"/>';
       const estimate = !point.exact || (i && !(mode === 2 && (value === 0 || value === 30)));
-      reading = (estimate ? '≈ ' : '') + Math.round(point.value) + (mode === 2 ? ' %' : ' kW');
+      reading = (estimate ? '≈ ' : '') + Math.round(point.value) + (mode === 2 ? percent : ' kW');
     }
     info += '<div class="'+style+'"><span>'+name+'</span> <b>'+reading+'</b></div>';
   });
@@ -204,11 +258,7 @@ legends.forEach((item, i) => item.onclick = () => {
 setupSwitch('#axis', index => {
   mode = index;
   axis = mode === 1 ? 1 : 0;
-  $('#hint').textContent = mode === 2
-    ? 'Oranžová křivka je odhad podle dodané energie mezi známými 11 a 80 %. První bod fDrive.cz je v tabulce zaokrouhlen na čas 0 minut při 11 %.'
-    : axis
-    ? 'Stav baterie u majitele je odhad podle dodané energie. V testu fDrive.cz jde o hodnoty z tabulky. Znak ≈ označuje přibližné hodnoty.'
-    : 'Vyberte bod myší, dotykem nebo šipkami. Modrá křivka zachycuje test z 10 na 80 %, oranžová záznam z 11 na 80 % odečtený z obrázku.';
+  $('#hint').textContent = hints[mode];
   draw();
 });
 new ResizeObserver(draw).observe(plot);
@@ -218,7 +268,7 @@ const dialog = $('#large');
 const expand = $('#expand-chart');
 let previousY;
 function expandLabel(open) {
-  expand.title = open ? 'Zavřít zvětšený graf' : 'Zvětšit graf';
+  expand.title = open ? strings.close : expandTitle;
   expand.setAttribute('aria-label',expand.title);
   expand.querySelector('use').setAttribute('href',open ? '#close' : '#expand');
 }
@@ -251,25 +301,21 @@ function bar(label, reading, value, cap, color, high=value) {
     '<i class="range" style="width:'+(high-value)/cap*100+'%"></i></div>';
 }
 function comparison(average) {
-  const items = [['BMW',[reference],'#95a8c1'],['Test fDrive.cz',[20],'var(--blue)'],
-    ['Hlášení majitele',report,'var(--orange)']];
+  const items = [['BMW',[reference],'#95a8c1'],[$('.legend .normal').textContent,[20],'var(--blue)'],
+    [strings.report,report,'var(--orange)']];
   $('#comparison').innerHTML = items.map(([name,times,color]) => {
     const values = average ? times.map(mean).reverse() : times;
     const reading = (average ? '≈ ' : '') + values.map(Math.round).join('–') + (average ? ' kW' : ' min');
     return bar(name,reading,values[0],average ? 250 : 40,color,values.at(-1));
   }).join('');
-  $('#difference').textContent = average ? '−38 až −42 %' : '+13 až 15 min';
-  $('#interpretation').textContent = average
-    ? 'O tolik nižší průměrný výkon odpovídá delší zastávce oproti údaji BMW při stejném množství energie.'
-    : 'O tolik déle čekal řidič v případu popsaném v pořadu Car Maniac oproti času, který uvádí BMW.';
-  $('#compare-note').textContent = average
-    ? 'Odhad pro baterii 108,7 kWh. Přírůstek 70 % kapacity (76,09 kWh) dělíme dobou v hodinách. Nezapočítáváme ztráty ani spotřebu vozu. Šrafování ukazuje rozpětí odhadu.'
-    : 'Šrafování značí rozmezí hlášených časů. Jde o jednotlivou zkušenost. BMW udává 21 minut za optimálních podmínek, fDrive.cz v jednom testu naměřil 20 minut.';
+  $('#difference').textContent = average ? strings.powerDiff : strings.timeDiff;
+  $('#interpretation').textContent = average ? strings.powerText : strings.timeText;
+  $('#compare-note').textContent = average ? strings.powerNote : strings.timeNote;
   $('#capacity-link').hidden = !average;
 }
 const capacityLink = $('#capacity a').cloneNode(true);
 capacityLink.id = 'capacity-link';
-capacityLink.firstChild.nodeValue = 'Kapacita baterie';
+capacityLink.firstChild.nodeValue = strings.capacity;
 $('.compare .foot>div').append(capacityLink);
 setupSwitch('#metric',comparison);
 comparison(false);
@@ -289,9 +335,9 @@ function trip() {
   $('#count').value = n;
   $('#limited-count').value = limited;
   $('#minutes').value = minutes + ' min';
-  $('#extra').textContent = time(extra)+' navíc';
-  $('#totals').innerHTML = bar('Podle BMW',time(standard),standard,total,'var(--blue)') +
-    bar('Vaše cesta',time(total),total,total,extra ? 'var(--orange)' : 'var(--blue)');
+  $('#extra').textContent = time(extra)+' '+strings.extra;
+  $('#totals').innerHTML = bar(strings.standard,time(standard),standard,total,'var(--blue)') +
+    bar(strings.trip,time(total),total,total,extra ? 'var(--orange)' : 'var(--blue)');
 }
 all('.inputs input').forEach(slider => slider.oninput = trip);
 $('#reset').onclick = () => {
@@ -330,16 +376,72 @@ window.addEventListener('scroll',trackSection,{passive:true});
 trackSection();
 let timer;
 $('#copy').onclick = async () => {
-  const url = location.href;
+  const shared = new URL(location.href);
+  if (language === 'cs') shared.searchParams.set('lang', 'cs');
+  const url = shared.href;
   try {
     if (navigator.share) await navigator.share({title:document.title,url});
     else {
       await navigator.clipboard.writeText(url);
-      $('#status').textContent = 'Odkaz zkopírován';
+      $('#status').textContent = strings.copied;
       clearTimeout(timer);
       timer = setTimeout(() => $('#status').textContent='',2500);
     }
   } catch (error) {
-    if (error.name !== 'AbortError') window.prompt('Zkopírujte odkaz',url);
+    if (error.name !== 'AbortError') window.prompt(strings.copy,url);
   }
 };
+
+// Native links keep each language directly shareable. Carry the current view
+// across a language change in this tab, without embedding it in shared URLs.
+const languageLinks = all('.languages a');
+const stateKey = 'ix3.switch';
+const fields = [stops,slow,duration];
+function syncLanguageLinks() {
+  for (const link of languageLinks) link.hash = location.hash;
+}
+syncLanguageLinks();
+window.addEventListener('hashchange',syncLanguageLinks);
+try {
+  localStorage.setItem('ix3.language',language);
+  const state = JSON.parse(sessionStorage.getItem(stateKey));
+  sessionStorage.removeItem(stateKey);
+  if (state && state.target === language && Date.now() - state.saved < 30000) {
+    fields.forEach((field,i) => {
+      if (field === slow) slow.max = stops.value;
+      field.value = state.values[i];
+    });
+    trip();
+    axes.forEach((scale,i) => scale.value = state.positions[i]);
+    enabled.forEach((on,i) => {
+      if (!state.lines[i]) legends[i].click();
+    });
+    all('#axis button')[state.mode].click();
+    all('#metric button')[state.average ? 1 : 0].click();
+    if (state.method) $('#method').click();
+    all('details').forEach((item,i) => item.open = !!state.details[i]);
+    if (state.section) {
+      const section = document.getElementById(state.section);
+      if (section) section.scrollIntoView({behavior:'instant'});
+    }
+  }
+} catch {} // Language links also work with browser storage disabled.
+languageLinks.forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (language === link.lang) {
+    event.preventDefault();
+    return;
+  }
+  trackSection();
+  const section = window.scrollY < 120 ? null : $('nav a[aria-current]')?.hash.slice(1);
+  if (section) link.hash = section;
+  else link.hash = '';
+  try {
+    sessionStorage.setItem(stateKey, JSON.stringify({
+      target:link.lang, saved:Date.now(), section, values:fields.map(field => field.value),
+      mode, positions:axes.map(scale => scale.value), lines:enabled,
+      average:$('#metric button:last-child').getAttribute('aria-pressed') === 'true',
+      method:!$('#method-text').hidden, details:all('details').map(item => item.open)
+    }));
+  } catch {}
+}));

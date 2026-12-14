@@ -4,16 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e16">
+  <script>
+    // The bare link follows an explicit language preference. A shared Czech link overrides it.
+    try {
+      const language = localStorage.getItem('ix3.language');
+      if (!location.search && (language === 'en' || language === 'de')) {
+        location.replace('./' + language + '/' + location.hash);
+      }
+    } catch {}
+  </script>
   <title>DerateGate | Jak rychle se nabíjí BMW iX3 Neue Klasse?</title>
   <meta name="description" content="Prozkoumejte nabíjecí křivky BMW iX3 50 xDrive. Český test, záznam majitele, vyjádření BMW a kalkulačka času navíc na dlouhé cestě.">
   <meta property="og:title" content="DerateGate u BMW iX3 Neue Klasse">
   <meta property="og:description" content="Z 10 na 80 % za 21 minut, nebo za 36? Porovnejte průběhy nabíjení a spočítejte si čas navíc.">
   <meta property="og:image" content="https://blogmann.cz/ix3-derategate/assets/ix3.jpg">
   <meta property="og:locale" content="cs_CZ">
+  <link rel="alternate" hreflang="cs" href="https://blogmann.cz/ix3-derategate/">
+  <link rel="canonical" href="https://blogmann.cz/ix3-derategate/">
+  <link rel="alternate" hreflang="en" href="https://blogmann.cz/ix3-derategate/en/">
+  <link rel="alternate" hreflang="de" href="https://blogmann.cz/ix3-derategate/de/">
   <link rel="icon" href="assets/bolt.svg">
   <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body id="prehled">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -41,7 +54,12 @@
     <a href="#zdroje">Zdroje</a>
   </nav>
   <div class="actions">
-    <button id="copy"><svg><use href="#share"/></svg>Sdílet</button>
+    <div class="languages" role="group" aria-label="Jazyk">
+      <a href="?lang=cs" lang="cs" hreflang="cs" title="Čeština" aria-label="CS – Čeština" aria-current="page">CS</a>
+      <a href="en/" lang="en" hreflang="en" title="English" aria-label="EN – English">EN</a>
+      <a href="de/" lang="de" hreflang="de" title="Deutsch" aria-label="DE – Deutsch">DE</a>
+    </div>
+    <button id="copy" aria-label="Sdílet"><svg><use href="#share"/></svg>Sdílet</button>
     <button id="open-nav" class="square" aria-controls="nav" aria-expanded="false" aria-label="Nabídka"><svg><use href="#menu"/></svg></button>
   </div>
 </div></header>
