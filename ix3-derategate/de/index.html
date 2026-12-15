@@ -16,8 +16,8 @@
   <link rel="canonical" href="https://blogmann.cz/ix3-derategate/de/">
   <link rel="icon" href="../assets/bolt.svg">
   <link rel="preload" href="../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=2">
-  <script src="../app.js?v=2" defer></script>
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../app.js?v=3" defer></script>
 </head>
 <body id="prehled">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -40,6 +40,7 @@
   <nav aria-label="Hauptnavigation" id="nav">
     <a href="#prehled" aria-current="location">Überblick</a>
     <a href="#grafy">Diagramme</a>
+    <a href="#hpc">HPC</a>
     <a href="#kalkulacka">Rechner</a>
     <a href="#otazky">Fragen</a>
     <a href="#zdroje">Quellen</a>
@@ -63,7 +64,7 @@
     <p>Warum dauert das Laden von 10 auf 80 % manchmal <strong>36&nbsp;Minuten</strong> statt <strong>21&nbsp;Minuten</strong>? Bei häufigem Schnellladen kann BMW die Leistung zum Schutz der Batterie drosseln.</p>
     <div class="cta">
       <a class="primary" href="#grafy">Zu den Diagrammen <svg><use href="#arrow"/></svg></a>
-      <span><svg><use href="#calendar"/></svg>Stand <time datetime="2026-12-14">14.12.2026</time></span>
+      <span><svg><use href="#calendar"/></svg>Stand <time datetime="2026-12-15">15.12.2026</time></span>
     </div>
   </div>
 </section>
@@ -104,11 +105,13 @@
         <details><summary>Wertetabellen</summary><div class="tables" id="tables"></div></details>
       </div>
     </div>
-    <div class="card compare">
+    <div class="card compare" id="dopad">
       <div class="card-head">
         <h2><svg><use href="#bars"/></svg>Von 10 auf 80 %</h2>
         <div class="switch" id="metric" role="group" aria-label="Vergleich nach">
-          <button aria-pressed="true">Ladezeit</button><button aria-pressed="false">Mittlere Leistung</button>
+          <button aria-pressed="true">Ladezeit</button>
+          <button aria-pressed="false">Bei 70 %</button>
+          <button aria-pressed="false">Mittlere Leistung</button>
         </div>
       </div>
       <div class="compare-body">
@@ -118,6 +121,45 @@
       <p class="caption" id="compare-note"></p>
       <div class="foot"><div>Quellen <a href="#spec" data-source="spec">BMW</a><a href="#test" data-source="test">fDrive.cz</a><a href="#interview" data-source="interview">Car Maniac</a><a href="#report" data-source="report">EV Magazin</a></div></div>
     </div>
+  </section>
+  <section id="hpc" class="card" aria-labelledby="hpc-title">
+    <h2 id="hpc-title"><svg aria-hidden="true"><use href="#bars"/></svg>Nach wie vielen Ladestopps sinkt die Leistung?</h2>
+    <p>BMW nennt weder eine feste Zahl von Schnellladestopps (HPC) noch eine Grenze in kWh. Jede Zeile beschreibt eine andere Fahrt oder ein anderes Fahrzeug.</p>
+    <div class="cases">
+      <div class="case">
+        <div><strong>4× HPC</strong><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        <p>Auf 1.500 km keine spürbare Drosselung. Bei sofortiger Rückfahrt kann die Leistung schrittweise sinken.</p>
+        <div class="origin">BMW-Beispiel<a href="https://www.youtube.com/watch?v=4zMh6bGi_Dw&amp;t=1469s">BMW · Car Maniac</a></div>
+      </div>
+      <div class="case">
+        <div><strong>6× HPC</strong><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p>Auf 2.100 km in drei Tagen lud der Fahrer zusätzlich einmal mit Wechselstrom (AC). Er berichtet von guten Ladekurven mit Spitzen von 350 kW.</p>
+        <div class="origin">Fahrerbericht<a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=60#post75969917">Woytec78</a></div>
+      </div>
+      <div class="case">
+        <div><strong>9× DC</strong><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p>Nach der letzten AC-Ladung verliefen acht DC-Ladungen problemlos. <b>Bei der neunten sank die Leistung.</b> Dazwischen lagen fünf Tage. Die Energiemenge in kWh gab der Fahrer nicht an.</p>
+        <div class="origin">Fahrerbericht<a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=15#post75838907">Max.H95</a></div>
+      </div>
+    </div>
+    <p class="caption">Jeder Strich steht für einen Ladevorgang. Orange markiert den gemeldeten Leistungsabfall. DC umfasst auch langsamere Gleichstromsäulen. Die Leistung der einzelnen neun Ladevorgänge ist unbekannt.</p>
+    <div class="energy">
+      <div>
+        <h3>Wie viel Energie lade ich nach?</h3>
+        <p>Wählen Sie die Zahl der Stopps und vergleichen Sie zwei Ladestrategien. Jede Ladung beginnt bei 10 %.</p>
+        <div class="readouts" aria-live="polite" aria-atomic="true">
+          <div>10–80 %<strong id="long-charge"></strong></div>
+          <div>10–55 %<strong id="short-charge"></strong></div>
+        </div>
+      </div>
+      <div>
+        <label for="sessions">Ladestopps<output id="session-count" for="sessions">4</output></label>
+        <div class="columns" aria-hidden="true"></div>
+        <input type="range" min="1" max="10" value="4" id="sessions" aria-describedby="energy-note">
+      </div>
+    </div>
+    <p class="caption" id="energy-note">Wir multiplizieren die Zahl der Stopps mit der nutzbaren Kapazität von 108,7 kWh und dem jeweils nachgeladenen Anteil. Die Schätzung schließt Ladeverluste aus. Aus diesen Werten lässt sich keine Drosselung vorhersagen.</p>
+    <div class="foot"><div>Quellen <a href="#capacity" data-source="capacity">Batteriekapazität</a><a href="#summary" data-source="summary">BMW-Stellungnahme</a><a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=14#post75838784">Neunte Ladung</a></div></div>
   </section>
   <section id="kalkulacka" class="card">
     <h2><svg><use href="#clock"/></svg>Wie viel länger dauert meine Reise?</h2>
@@ -151,13 +193,17 @@
     <details><summary>Wie unterscheidet sich die Drosselung vom normalen Leistungsabfall?</summary>
       <p>400 kW ist der Spitzenwert. Im Prager Test sank die Leistung von anfangs 379 kW auf 170 kW bei 70 % und auf 117 kW bei 80 %. Manche Fahrer berichten schon bei 65–70 % Ladestand von einem Rückgang auf 60–70 kW. Auch Batterietemperatur, Fahrzeugeinstellungen und die verfügbare Leistung der Ladesäule spielen eine Rolle. Ein einzelner Messwert verrät die Ursache nicht. <a href="#test">Test von fDrive.cz</a> · <a href="#report">Nutzerberichte</a> · <a href="#spec">Bedingungen laut BMW</a></p>
     </details>
+    <details><summary>Wie lange kann die Drosselung anhalten?</summary>
+      <p>Die Anleitung unterscheidet mehrere DC-Ladungen innerhalb weniger Tage und sehr häufiges DC-Laden über Wochen. Im ersten Fall kann die Begrenzung nach einigen Stunden entfallen. Erneutes DC-Laden kann die Frist verlängern. Für den zweiten Fall nennt BMW keine genaue Dauer. <a href="https://www.kfz-handbuch.de/bmw/ix3/na5/6a9966fc575a4473422311?p=404">iX3-Anleitung, S. 404</a></p>
+      <p>Max.H95 berichtet von einem Leistungsabfall, obwohl der Kurzzeitzähler für Schnellladungen auf null stand. Ein einzelner Diagnosewert reicht nicht aus, um die Ursache festzustellen. <a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=28#post75903005">Analyse des Fahrers</a></p>
+    </details>
     <details><summary>Wie erreiche ich wieder die volle Ladeleistung?</summary>
       <p>BMW Tschechien empfiehlt, einige Tage mit weniger als 100 kW zu laden. Das geht mit Gleichstrom (DC) oder mit Wechselstrom (AC), etwa zu Hause. Laut BMW sollte die volle Leistung innerhalb weniger Tage wieder verfügbar sein. Die genaue Dauer für ein bestimmtes Auto lässt sich nicht vorhersagen. <a href="#bmw">Stellungnahme von BMW Tschechien</a></p>
     </details>
   </section>
   <section id="zdroje" class="reading">
     <h2>Quellen und Daten</h2>
-    <p>Stand vom 14. Dezember 2026. Die Angaben beziehen sich auf den BMW iX3 50 xDrive (NA5). Aus einzelnen Berichten lässt sich nicht ableiten, wie häufig die Drosselung in der gesamten Flotte auftritt.</p>
+    <p>Stand vom 15. Dezember 2026. Die Angaben beziehen sich auf den BMW iX3 50 xDrive (NA5). Aus einzelnen Berichten lässt sich nicht ableiten, wie häufig die Drosselung in der gesamten Flotte auftritt.</p>
     <ol>
       <li id="spec"><a href="https://www.bmw.cz/cs/all-models/x-series/ix3/bmw-ix3.html">BMW Tschechien</a>400 kW Spitzenleistung, 21 Minuten Ladezeit und Ladebedingungen.</li>
       <li id="capacity"><a href="https://www.bmw.de/de/all-models/x-series/ix3/ix3-2025-na5-bev-technical-data.html/bmw-ix3-50-xdrive.bmw">BMW Deutschland</a>Technische Daten und nutzbare Batteriekapazität von 108,7 kWh.</li>

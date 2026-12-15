@@ -204,3 +204,44 @@ p a{text-decoration:underline;text-underline-offset:3px}
   #axis button{font-size:12px;padding-inline:8px}
   .cta{flex-wrap:wrap}
 }
+
+/* HPC case histories and the cumulative energy comparison */
+.cases{margin-top:22px;border-bottom:1px solid var(--line)}
+.case{display:grid;grid-template-columns:145px 1fr 170px;gap:4%;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.case strong{font-size:21px;letter-spacing:-.03em}
+.case p,.energy p{font-size:14px}
+.case b{font-weight:550;color:var(--orange)}
+.origin{font-size:12px;color:var(--soft)}
+.origin a{display:block;color:#73baff;font-size:14px;font-weight:550}
+.origin a:hover{text-decoration:underline}
+.ticks{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:8px}
+.ticks i{height:6px;border-radius:2px;background:var(--blue)}
+.case:last-child .ticks i:last-child{background:var(--orange)}
+.energy{display:grid;grid-template-columns:4fr 5fr;gap:6%;align-items:center;background:#0a111c;border-radius:12px;padding:26px;margin-top:24px}
+.energy h3{margin:0 0 8px;font-size:21px;line-height:1.3;letter-spacing:-.03em}
+.readouts{margin-top:22px;display:flex;gap:9%;font-size:13px;font-variant-numeric:tabular-nums}
+.readouts strong{display:block;font-size:clamp(20px,2vw,29px);letter-spacing:-.04em;line-height:1.3;color:var(--blue)}
+#short-charge{color:#69debd}
+.columns{display:flex;height:110px;margin:12px 0 30px;cursor:pointer;background:repeating-linear-gradient(0deg,#223145 0 1px,transparent 1px 33.333%)}
+.columns>div{flex:1;position:relative;display:flex;align-items:end;justify-content:center;gap:5%}
+.columns i{border-radius:3px 3px 0 0;background:var(--blue);width:31%;opacity:.57}
+.columns i+i{background:#69debd}
+.columns .selected i,.columns>div:hover i{opacity:1}
+.columns span{font-size:12px;position:absolute;top:calc(100% + 4px);color:var(--soft)}
+.columns .selected span{font-weight:750;color:white}
+#sessions{display:block;width:93%;margin:0 auto}
+@media(min-width:731px) and (max-width:970px){
+  nav{gap:12px}.case{grid-template-columns:115px 1fr 146px;gap:3%}
+  #metric button{padding-inline:9px}
+  .energy{padding:18px;gap:4%}
+}
+@media(max-width:730px){
+  .case{grid-template-columns:112px auto;gap:15px}
+  .case p{grid-row:2;grid-column:span 2}
+  .origin{text-align:right}.origin a{font-size:13px}
+  .energy{grid-template-columns:1fr;padding:18px 14px;gap:24px}
+  .readouts{justify-content:space-between;gap:4px}
+  .readouts strong{font-size:clamp(18px,5vw,25px)}
+  .columns{height:88px}
+  #metric button{padding-inline:1px;font-size:11px}
+}

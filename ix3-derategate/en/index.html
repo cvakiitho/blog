@@ -16,8 +16,8 @@
   <link rel="alternate" hreflang="de" href="https://blogmann.cz/ix3-derategate/de/">
   <link rel="icon" href="../assets/bolt.svg">
   <link rel="preload" href="../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=2">
-  <script src="../app.js?v=2" defer></script>
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../app.js?v=3" defer></script>
 </head>
 <body id="prehled">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -40,6 +40,7 @@
   <nav aria-label="Main navigation" id="nav">
     <a href="#prehled" aria-current="location">Overview</a>
     <a href="#grafy">Charts</a>
+    <a href="#hpc">HPC</a>
     <a href="#kalkulacka">Calculator</a>
     <a href="#otazky">FAQ</a>
     <a href="#zdroje">Sources</a>
@@ -63,7 +64,7 @@
     <p>Why can a 10–80% charge take <strong>36&nbsp;minutes</strong> instead of <strong>21&nbsp;minutes</strong>? See how BMW limits power to protect the battery during repeated fast charging.</p>
     <div class="cta">
       <a class="primary" href="#grafy">Explore charts <svg><use href="#arrow"/></svg></a>
-      <span><svg><use href="#calendar"/></svg>Updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+      <span><svg><use href="#calendar"/></svg>Updated <time datetime="2026-12-15">15 Dec 2026</time></span>
     </div>
   </div>
 </section>
@@ -104,11 +105,13 @@
         <details><summary>Data tables</summary><div class="tables" id="tables"></div></details>
       </div>
     </div>
-    <div class="card compare">
+    <div class="card compare" id="dopad">
       <div class="card-head">
         <h2><svg><use href="#bars"/></svg>From 10 to 80%</h2>
         <div class="switch" id="metric" role="group" aria-label="Compare by">
-          <button aria-pressed="true">Charging time</button><button aria-pressed="false">Average power</button>
+          <button aria-pressed="true">Charging time</button>
+          <button aria-pressed="false">At 70%</button>
+          <button aria-pressed="false">Average power</button>
         </div>
       </div>
       <div class="compare-body">
@@ -118,6 +121,45 @@
       <p class="caption" id="compare-note"></p>
       <div class="foot"><div>Sources <a href="#spec" data-source="spec">BMW</a><a href="#test" data-source="test">fDrive.cz</a><a href="#interview" data-source="interview">Car Maniac</a><a href="#report" data-source="report">EV Magazin</a></div></div>
     </div>
+  </section>
+  <section id="hpc" class="card" aria-labelledby="hpc-title">
+    <h2 id="hpc-title"><svg aria-hidden="true"><use href="#bars"/></svg>How many fast charges trigger a slowdown?</h2>
+    <p>BMW gives no fixed number of high-power charging (HPC) stops or energy limit in kWh. Each row describes a different trip or car.</p>
+    <div class="cases">
+      <div class="case">
+        <div><strong>4× HPC</strong><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        <p>BMW describes a 1,500 km trip with no noticeable limit. Heading straight back could lead to a gradual reduction in power.</p>
+        <div class="origin">BMW example<a href="https://www.youtube.com/watch?v=4zMh6bGi_Dw&amp;t=1469s">BMW · Car Maniac</a></div>
+      </div>
+      <div class="case">
+        <div><strong>6× HPC</strong><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p>Over 2,100 km in three days, the driver also charged once on AC and reported good charging curves with peaks of 350 kW.</p>
+        <div class="origin">Owner report<a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=60#post75969917">Woytec78</a></div>
+      </div>
+      <div class="case">
+        <div><strong>9× DC</strong><div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <p>Eight DC sessions after the last AC charge went well. <b>Power fell on the ninth.</b> Five days separated the last two sessions. The driver did not report total kWh.</p>
+        <div class="origin">Owner report<a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=15#post75838907">Max.H95</a></div>
+      </div>
+    </div>
+    <p class="caption">Each segment represents one charge. Orange marks the reported slowdown. DC includes lower-power chargers too. The power of each of the nine sessions is unknown.</p>
+    <div class="energy">
+      <div>
+        <h3>How much energy will I add?</h3>
+        <p>Choose the number of stops to compare two charging strategies. Each charge starts at 10%.</p>
+        <div class="readouts" aria-live="polite" aria-atomic="true">
+          <div>10–80%<strong id="long-charge"></strong></div>
+          <div>10–55%<strong id="short-charge"></strong></div>
+        </div>
+      </div>
+      <div>
+        <label for="sessions">Charging stops<output id="session-count" for="sessions">4</output></label>
+        <div class="columns" aria-hidden="true"></div>
+        <input type="range" min="1" max="10" value="4" id="sessions" aria-describedby="energy-note">
+      </div>
+    </div>
+    <p class="caption" id="energy-note">We multiply the number of stops by the usable capacity of 108.7 kWh and the fraction added at each stop. The estimate excludes charging losses. These totals cannot predict when power will be limited.</p>
+    <div class="foot"><div>Sources <a href="#capacity" data-source="capacity">Battery capacity</a><a href="#summary" data-source="summary">BMW’s statement</a><a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=14#post75838784">Ninth charge</a></div></div>
   </section>
   <section id="kalkulacka" class="card">
     <h2><svg><use href="#clock"/></svg>How much longer will my trip take?</h2>
@@ -151,13 +193,17 @@
     <details><summary>How can I tell derating from normal charging taper?</summary>
       <p>400 kW is the peak. In the Prague test, power fell from 379 kW at the start to 170 kW at 70% and 117 kW at 80%. Some owners report a drop to 60–70 kW as early as 65–70% charge. Battery temperature, vehicle settings and the power available at the charger also matter. A single reading cannot identify the cause. <a href="#test">fDrive.cz test</a> · <a href="#report">Owner reports</a> · <a href="#spec">BMW’s test conditions</a></p>
     </details>
+    <details><summary>How long can the limit last?</summary>
+      <p>The manual distinguishes consecutive DC sessions over a few days from very frequent DC charging over several weeks. In the first case, the limit can clear after a few hours. Another DC session may extend that period. The manual gives no precise recovery time for the second case. <a href="https://www.kfz-handbuch.de/bmw/ix3/na5/6a9966fc575a4473422311?p=404">iX3 manual, p. 404</a></p>
+      <p>Owner Max.H95 reported a slowdown even when the short-term fast charging counter read zero. A single diagnostic reading cannot establish the cause. <a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=28#post75903005">Owner’s analysis</a></p>
+    </details>
     <details><summary>How can I restore full charging power?</summary>
       <p>BMW Czech Republic recommends charging below 100 kW for a few days. Slower DC charging and AC charging, for example at home, both qualify. BMW expects full power to return within a few days. The exact time varies by vehicle. <a href="#bmw">BMW Czech Republic’s statement</a></p>
     </details>
   </section>
   <section id="zdroje" class="reading">
     <h2>Sources and data</h2>
-    <p>Updated 14 December 2026. These figures apply to the BMW iX3 50 xDrive (NA5). Individual reports cannot tell us how common the limit is across the fleet.</p>
+    <p>Updated 15 December 2026. These figures apply to the BMW iX3 50 xDrive (NA5). Individual reports cannot tell us how common the limit is across the fleet.</p>
     <ol>
       <li id="spec"><a href="https://www.bmw.cz/cs/all-models/x-series/ix3/bmw-ix3.html">BMW Czech Republic</a>Peak power of 400 kW, 21-minute charging time and charging conditions.</li>
       <li id="capacity"><a href="https://www.bmw.de/de/all-models/x-series/ix3/ix3-2025-na5-bev-technical-data.html/bmw-ix3-50-xdrive.bmw">BMW Germany</a>Technical specifications and usable battery capacity of 108.7 kWh.</li>
