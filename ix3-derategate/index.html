@@ -25,8 +25,8 @@
   <link rel="alternate" hreflang="de" href="https://blogmann.cz/ix3-derategate/de/">
   <link rel="icon" href="assets/bolt.svg">
   <link rel="preload" href="assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body id="prehled">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -147,6 +147,7 @@
       </div>
     </div>
     <p class="caption">Každý dílek představuje jedno nabíjení v popisu řidiče nebo v příkladu BMW. Oranžový označuje hlášený pokles. U devíti DC nabíjení neznáme výkon jednotlivých stojanů ani celkové kWh.</p>
+    <a class="ix5-link" href="#ix5">Srovnání s BMW iX5* · 19 nabíjení v USA <svg aria-hidden="true"><use href="#down"/></svg></a>
     <div class="energy">
       <div>
         <h3>Kolik energie doplním?</h3>
@@ -164,6 +165,49 @@
     </div>
     <p class="caption" id="energy-note">Počet zastávek násobíme využitelnou kapacitou 108,7 kWh a podílem dobitým při každé zastávce. Výsledkem je odhad energie uložené v baterii bez ztrát při nabíjení. Z těchto hodnot nelze předpovědět zásah ochrany.</p>
     <div class="foot"><div>Zdroje <a href="#capacity" data-source="capacity">Kapacita baterie</a><a href="#summary" data-source="summary">Vyjádření BMW</a><a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=14#post75838784">Deváté nabíjení</a></div></div>
+  </section>
+  <section id="ix5" class="card" aria-labelledby="ix5-title">
+    <h2 id="ix5-title"><svg aria-hidden="true"><use href="#bars"/></svg>BMW iX5* na cestě napříč USA</h2>
+    <p class="ix5-note" id="ix5-note">* Měření pochází z jednoho BMW iX5. Z výsledků nelze určit hranici omezení u iX3.</p>
+    <p class="ix5-intro">Při třetím DC nabíjení dosáhl vůz 400 kW. Při sedmém měl na začátku 1 % baterie a na 400kW stojanu dosáhl jen <b>229 kW*</b>, o 43 % méně. Před touto zastávkou doplnil od posledního AC celkem <b>448 kWh*</b>.</p>
+    <div id="ix5-panel" hidden>
+      <div class="card-head">
+        <label for="ix5-stop">Pořadí DC nabíjení od posledního AC<output for="ix5-stop" id="ix5-index">7 / 19</output></label>
+        <div class="switch" id="ix5-metric">
+          <button aria-pressed="true">Špička</button>
+          <button aria-pressed="false">Průměr</button>
+          <button aria-pressed="false">Pokles od</button>
+        </div>
+      </div>
+      <div class="ix5-plot">
+        <div id="ix5-bars" aria-hidden="true"></div>
+        <input id="ix5-stop" type="range" min="1" max="19" value="7" aria-describedby="ix5-note ix5-legend">
+      </div>
+      <div class="ix5-values">
+        <div>Před nabíjením<strong></strong></div>
+        <div>Špička<strong></strong></div>
+        <div>Průměr<strong></strong></div>
+        <div>Pokles od<strong></strong></div>
+        <div>Stav baterie<strong></strong></div>
+        <div>Energie<strong></strong></div>
+      </div>
+      <p class="caption" id="ix5-legend">Prvních pět nabíjení dalo 435 kWh. Při šestém nabíjení (šedě) přibylo za čtyři minuty 13 kWh. Výkon stojanu není známý. Oranžová začíná u sedmého nabíjení, kde autoři označili výrazné omezení. Pomlčka znamená chybějící údaj.</p>
+      <details>
+        <summary>Tabulka všech 19 DC nabíjení · BMW iX5*</summary>
+        <div class="ix5-scroll" tabindex="0" role="region" aria-label="Tabulka všech 19 DC nabíjení">
+          <table>
+            <thead><tr><th>DC</th><th>Datum a čas</th><th>Před nabíjením (kWh)</th><th>Stav baterie (%)</th><th>kWh</th><th>min</th><th>Špička (kW)</th><th>Průměr (kW)</th><th>Pokles od (%)</th><th>Video</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="caption">Průměr počítáme z kWh a minut. „Pokles od“ ukazuje stav baterie, při kterém začal výkon klesat. Údaje z aplikace BMW zahrnují i odhady. Po přibližně 18hodinové pauze chybí u 18. nabíjení špička. Při 19. nabíjení dosáhla 205 kW.</p>
+      </details>
+    </div>
+    <p class="caption" id="ix5-error" hidden>Graf se nepodařilo načíst. Údaje najdete v souboru CSV níže.</p>
+    <div class="foot">
+      <div><a href="#outofspec" data-source="outofspec">Tabulka ve videu · 27:14</a><a href="https://www.youtube.com/watch?v=qCCUOiFKbwc&amp;t=1621s">Počet nabíjení · 27:01</a><a href="https://www.youtube.com/watch?v=qCCUOiFKbwc&amp;t=1664s">Kyle o vyjádření BMW · 27:44</a></div>
+      <div>60 záznamů <a id="ix5-csv" href="assets/ix5-sessions.csv" download>CSV</a><a href="assets/ix5-sessions.xlsx" download>Excel (CS)</a></div>
+    </div>
   </section>
   <section id="kalkulacka" class="card">
     <h2><svg><use href="#clock"/></svg>Kolik času ztratím na cestě?</h2>
@@ -207,7 +251,7 @@
   </section>
   <section id="zdroje" class="reading">
     <h2>Zdroje a podklady</h2>
-    <p>Stav k 15. prosinci 2026. Údaje se vztahují k BMW iX3 50 xDrive generace NA5. Jednotlivé případy neukazují, jak často se omezení vyskytuje v celé flotile.</p>
+    <p>Stav k 15. prosinci 2026. Údaje se vztahují k BMW iX3 50 xDrive generace NA5 s výjimkou označeného testu iX5*. Jednotlivé případy neukazují, jak často se omezení vyskytuje v celé flotile.</p>
     <ol>
       <li id="spec"><a href="https://www.bmw.cz/cs/all-models/x-series/ix3/bmw-ix3.html">BMW Česká republika</a>Špička 400 kW, doba 21 minut a podmínky nabíjení.</li>
       <li id="capacity"><a href="https://www.bmw.de/de/all-models/x-series/ix3/ix3-2025-na5-bev-technical-data.html/bmw-ix3-50-xdrive.bmw">BMW Deutschland</a>Technické údaje a využitelná kapacita 108,7 kWh.</li>
@@ -217,6 +261,7 @@
       <li id="interview"><a href="https://www.youtube.com/watch?v=4zMh6bGi_Dw&amp;t=162s">Car Maniac · 9. 12. 2026</a>Hlášení majitele a rozhovor s BMW. Vyjádření k trasám začíná ve 24:29.</li>
       <li id="summary"><a href="https://electricfuturenow.com/en/news/2026-12-09-car-maniac-bmw-ix3-charging-complaints">Electric Future Now · 9. 12. 2026</a>Časové značky a shrnutí rozhovoru v angličtině.</li>
       <li id="report"><a href="https://www.evmagazin.cz/bmw-ix3-derategate-proc-zastavka-u-rychlonabijecky-naroste-z-21-na-36-minut">EV Magazin · 10. 12. 2026</a>Hlášených 34–36 minut a pokles výkonu kolem 65–70 % nabití.</li>
+      <li id="outofspec"><a href="https://www.youtube.com/watch?v=qCCUOiFKbwc&amp;t=1634s">Out of Spec Reviews · BMW iX5*</a>Záznamy 42–60 z cesty 19.–21. listopadu 2026. Podle Kylea Connera BMW omezení průběžně přepočítává.</li>
     </ol>
   </section>
 </div>

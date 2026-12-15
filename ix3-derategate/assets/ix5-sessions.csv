@@ -1,0 +1,61 @@
+﻿session,date,time_as_logged,type,charger_class,soc_start_pct,soc_end_pct,energy_bmw_kwh,minutes,avg_calc_kw,peak_measured_kw,full_power_until_soc_pct,taper_onset_soc_pct,dc_ordinal_after_41,dc_kwh_before_since_41,video_url
+1,2026-10-07,12:21,DC,DC,18,96,117,48,146.3,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+2,2026-10-07,18:48,DC,DC,47,100,79,60,79.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+3,2026-10-09,13:24,DC,DC,5,63,89,15,356.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+4,2026-10-09,13:42,DC,DC,63,80,26,13,120.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+5,2026-10-09,14:09,DC,DC,79,80,2,7,17.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+6,2026-10-10,17:26,AC,AC,64,99,56,347,9.7,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+7,2026-10-14,10:32,DC,Tesla Supercharger,23,30,9,3,180.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+8,2026-10-14,14:49,AC,AC,25,33,13,77,10.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+9,2026-10-14,19:17,AC,AC,33,35,4,34,7.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+10,2026-10-15,14:13,AC,AC,35,100,105,614,10.3,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+11,2026-10-16,20:44,DC,Tesla Supercharger,16,88,106,43,147.9,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+12,2026-10-16,23:32,AC,AC,84,100,26,240,6.5,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+13,2026-10-19,11:38,DC,Tesla Supercharger,63,97,55,32,103.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+14,2026-10-19,14:17,DC,Tesla Supercharger,89,100,15,17,52.9,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+15,2026-10-19,21:57,AC,AC,92,100,12,89,8.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+16,2026-10-20,19:53,DC,Tesla Supercharger,26,93,100,40,150.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+17,2026-10-20,20:58,AC,AC,89,97,15,93,9.7,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+18,2026-10-21,09:05,AC,AC,97,100,4,24,10.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+19,2026-10-22,20:35,DC,Tesla Supercharger,26,93,101,38,159.5,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+20,2026-10-22,22:27,AC,AC,90,100,16,99,9.7,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+21,2026-10-23,17:43,DC,Tesla Supercharger,70,91,32,11,174.5,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+22,2026-10-26,10:20,DC,Tesla Supercharger,72,93,31,11,169.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+23,2026-10-26,14:08,AC,AC,89,100,18,109,9.9,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+24,2026-10-27,20:12,DC,Tesla Supercharger,25,84,86,49,105.3,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+25,2026-10-27,21:39,AC,AC,78,100,35,214,9.8,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+26,2026-11-07,10:07,AC,AC,80,100,31,245,7.6,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+27,2026-11-11,13:29,AC,AC,0,0,3,17,10.6,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+28,2026-11-11,13:53,AC,AC,0,1,7,29,14.5,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+29,2026-11-11,15:08,AC,AC,1,19,35,134,15.7,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+30,2026-11-11,17:24,AC,AC,19,32,18,70,15.4,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+31,2026-11-11,22:28,AC,AC,28,100,114,438,15.6,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1538s
+32,2026-11-12,11:18,DC,DC,87,100,19,21,54.3,89,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+33,2026-11-12,18:27,DC,DC,0,11,32,15,128.0,123,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+34,2026-11-12,19:09,DC,DC,3,29,39,7,334.3,356,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+35,2026-11-12,21:27,DC,400 kW stall,10,65,82,15,328.0,400,22,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+36,2026-11-13,00:07,DC,DC,2,29,41,7,351.4,354,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+37,2026-11-13,13:01,AC,AC,1,3,4,17,14.1,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+38,2026-11-13,13:40,DC,Tesla Supercharger (split pack),0,99,152,81,112.6,187,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+39,2026-11-13,15:17,AC,AC,96,100,6,25,14.4,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+40,2026-11-16,12:32,AC,AC,93,100,11,46,14.3,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+41,2026-11-18,18:24,AC,AC,42,100,89,594,9.0,,,,,,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1571s
+42,2026-11-19,11:45,DC,≥366 kW stall (measured),0,53,86,17,303.5,366,19,20,1,0,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+43,2026-11-19,14:22,DC,400 kW stall,0,47,72,13,332.3,375,30,31,2,86,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+44,2026-11-19,17:11,DC,400 kW stall,8,49,60,12,300.0,400,10,11,3,158,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+45,2026-11-19,20:31,DC,Tesla Supercharger,0,69,109,27,242.2,359,20,21,4,218,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+46,2026-11-19,23:53,DC,350 kW stall,1,70,108,31,209.0,346,8,9,5,327,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+47,2026-11-20,02:04,DC,Unconfirmed stall rating,28,38,13,4,195.0,227,29,30,6,435,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+48,2026-11-20,03:42,DC,400 kW stall,1,31,48,13,221.5,229,16,18,7,448,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+49,2026-11-20,04:54,DC,350 kW stall,3,70,98,41,143.4,230,4,5,8,496,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+50,2026-11-20,08:01,DC,350 kW stall,0,51,78,28,167.1,232,1,2,9,594,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+51,2026-11-20,08:59,DC,400 kW stall,4,55,75,33,136.4,212,4,5,10,672,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+52,2026-11-20,11:20,DC,Unconfirmed stall rating,2,46,64,27,142.2,233,3,4,11,747,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+53,2026-11-20,13:19,DC,Tesla Supercharger,9,54,65,31,125.8,174,15,16,12,811,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+54,2026-11-20,16:12,DC,350 kW stall,0,32,50,19,157.9,232,1,2,13,876,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+55,2026-11-20,17:29,DC,350 kW stall,2,43,58,30,116.0,174,4,5,14,926,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+56,2026-11-20,19:57,DC,350 kW stall,1,26,37,18,123.3,169,2,3,15,984,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+57,2026-11-20,20:20,DC,350 kW stall,1,70,105,47,134.0,195,1,2,16,1021,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+58,2026-11-21,00:24,DC,Tesla Supercharger,1,11,17,7,145.7,151,4,5,17,1126,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+59,2026-11-21,18:14,DC,Tesla Supercharger,1,10,13,4,195.0,,,,18,1143,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1634s
+60,2026-11-21,19:16,DC,400 kW stall,1,100,148,100,88.8,205,5,8,19,1156,https://www.youtube.com/watch?v=qCCUOiFKbwc&t=1526s

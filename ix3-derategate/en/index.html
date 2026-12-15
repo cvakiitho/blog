@@ -16,8 +16,8 @@
   <link rel="alternate" hreflang="de" href="https://blogmann.cz/ix3-derategate/de/">
   <link rel="icon" href="../assets/bolt.svg">
   <link rel="preload" href="../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=3">
-  <script src="../app.js?v=3" defer></script>
+  <link rel="stylesheet" href="../style.css?v=4">
+  <script src="../app.js?v=4" defer></script>
 </head>
 <body id="prehled">
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -138,6 +138,7 @@
       </div>
     </div>
     <p class="caption">Each segment represents a charge in the driver’s account or BMW’s example. Orange marks the reported slowdown. The individual charger ratings and total energy in kWh for the nine DC sessions are unknown.</p>
+    <a class="ix5-link" href="#ix5">Compare with the BMW iX5* · 19 US charging sessions <svg aria-hidden="true"><use href="#down"/></svg></a>
     <div class="energy">
       <div>
         <h3>How much energy will I add?</h3>
@@ -155,6 +156,49 @@
     </div>
     <p class="caption" id="energy-note">We multiply the number of stops by the usable capacity of 108.7 kWh and the fraction added at each stop. The estimate excludes charging losses. These totals cannot predict when power will be limited.</p>
     <div class="foot"><div>Sources <a href="#capacity" data-source="capacity">Battery capacity</a><a href="#summary" data-source="summary">BMW’s statement</a><a href="https://www.motor-talk.de/forum/dc-ladeleistung-ladekurve-t8421179.html?page=14#post75838784">Ninth charge</a></div></div>
+  </section>
+  <section id="ix5" class="card" aria-labelledby="ix5-title">
+    <h2 id="ix5-title"><svg aria-hidden="true"><use href="#bars"/></svg>BMW iX5* across the US</h2>
+    <p class="ix5-note" id="ix5-note">* This test involved one BMW iX5. It cannot establish a threshold for the iX3.</p>
+    <p class="ix5-intro">The third DC session peaked at 400 kW. The seventh started at 1% and peaked at just <b>229 kW*</b> on a 400 kW charger, down 43%. The first six DC sessions after the last AC charge added <b>448 kWh*</b> in total.</p>
+    <div id="ix5-panel" hidden>
+      <div class="card-head">
+        <label for="ix5-stop">DC session since the last AC charge<output for="ix5-stop" id="ix5-index">7 / 19</output></label>
+        <div class="switch" id="ix5-metric">
+          <button aria-pressed="true">Peak</button>
+          <button aria-pressed="false">Average</button>
+          <button aria-pressed="false">Taper onset</button>
+        </div>
+      </div>
+      <div class="ix5-plot">
+        <div id="ix5-bars" aria-hidden="true"></div>
+        <input id="ix5-stop" type="range" min="1" max="19" value="7" aria-describedby="ix5-note ix5-legend">
+      </div>
+      <div class="ix5-values">
+        <div>Before session<strong></strong></div>
+        <div>Peak<strong></strong></div>
+        <div>Average<strong></strong></div>
+        <div>Taper onset<strong></strong></div>
+        <div>State of charge<strong></strong></div>
+        <div>Energy<strong></strong></div>
+      </div>
+      <p class="caption" id="ix5-legend">The first five sessions added 435 kWh. The grey sixth session added 13 kWh in four minutes on a charger with an unknown power rating. Orange starts at session seven, where the authors flagged a major slowdown. A dash means no reading was available.</p>
+      <details>
+        <summary>All 19 DC sessions · BMW iX5*</summary>
+        <div class="ix5-scroll" tabindex="0" role="region" aria-label="All 19 DC sessions">
+          <table>
+            <thead><tr><th>DC</th><th>Date and time</th><th>Before session (kWh)</th><th>State of charge (%)</th><th>kWh</th><th>min</th><th>Peak (kW)</th><th>Average (kW)</th><th>Taper onset (%)</th><th>Video</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="caption">Average power is calculated from kWh and minutes. Taper onset is the state of charge at which power started falling. Some BMW app values are estimates. After a break of about 18 hours, session 18 has no recorded peak. Session 19 peaked at 205 kW.</p>
+      </details>
+    </div>
+    <p class="caption" id="ix5-error" hidden>The chart could not load. Download the CSV below to view the data.</p>
+    <div class="foot">
+      <div><a href="#outofspec" data-source="outofspec">Video table · 27:14</a><a href="https://www.youtube.com/watch?v=qCCUOiFKbwc&amp;t=1621s">Session count · 27:01</a><a href="https://www.youtube.com/watch?v=qCCUOiFKbwc&amp;t=1664s">Kyle on BMW’s response · 27:44</a></div>
+      <div>60 records <a id="ix5-csv" href="../assets/ix5-sessions.csv" download>CSV</a><a href="../assets/ix5-sessions.xlsx" download>Excel (CS)</a></div>
+    </div>
   </section>
   <section id="kalkulacka" class="card">
     <h2><svg><use href="#clock"/></svg>How much longer will my trip take?</h2>
@@ -198,7 +242,7 @@
   </section>
   <section id="zdroje" class="reading">
     <h2>Sources and data</h2>
-    <p>Updated 15 December 2026. These figures apply to the BMW iX3 50 xDrive (NA5). Individual reports cannot tell us how common the limit is across the fleet.</p>
+    <p>Updated 15 December 2026. The figures cover the BMW iX3 50 xDrive (NA5) except for the separate iX5* test. Individual reports cannot tell us how common the limit is across the fleet.</p>
     <ol>
       <li id="spec"><a href="https://www.bmw.cz/cs/all-models/x-series/ix3/bmw-ix3.html">BMW Czech Republic</a>Peak power of 400 kW, 21-minute charging time and charging conditions.</li>
       <li id="capacity"><a href="https://www.bmw.de/de/all-models/x-series/ix3/ix3-2025-na5-bev-technical-data.html/bmw-ix3-50-xdrive.bmw">BMW Germany</a>Technical specifications and usable battery capacity of 108.7 kWh.</li>
@@ -208,6 +252,7 @@
       <li id="interview"><a href="https://www.youtube.com/watch?v=4zMh6bGi_Dw&amp;t=162s">Car Maniac · 9 Dec 2026</a>Owner report and interview with BMW. The route example starts at 24:29.</li>
       <li id="summary"><a href="https://electricfuturenow.com/en/news/2026-12-09-car-maniac-bmw-ix3-charging-complaints">Electric Future Now · 9 Dec 2026</a>Timestamps and an English summary of the interview.</li>
       <li id="report"><a href="https://www.evmagazin.cz/bmw-ix3-derategate-proc-zastavka-u-rychlonabijecky-naroste-z-21-na-36-minut">EV Magazin · 10 Dec 2026</a>Reported 34–36 minute stops and power drop at around 65–70% charge.</li>
+      <li id="outofspec"><a href="https://www.youtube.com/watch?v=qCCUOiFKbwc&amp;t=1634s">Out of Spec Reviews · BMW iX5*</a>Sessions 42–60 on the trip from 19 to 21 November 2026. According to Kyle Conner, BMW adjusts the limit continuously.</li>
     </ol>
   </section>
 </div>

@@ -370,6 +370,99 @@ columns.onclick = event => {
 sessions.oninput = showEnergy;
 showEnergy();
 
+// The iX5 trip is separate from the iX3 reports and both calculators.
+// The downloadable CSV is also the chart data. All fields are comma-free.
+const ix5Stop = $('#ix5-stop');
+let ix5Metric = 0;
+async function loadIx5() {
+  const response = await fetch($('#ix5-csv').href);
+  if (!response.ok) throw new Error('iX5 CSV '+response.status);
+  const rows = (await response.text()).trim().split(/\r?\n/);
+  const headers = rows.shift().split(',');
+  const stops = rows.map(line => {
+    const cells = line.split(',');
+    return Object.fromEntries(headers.map((key,i) => [key,cells[i]]));
+  }).filter(row => row.dc_ordinal_after_41);
+  if (stops.length !== +ix5Stop.max) throw new Error('Incomplete iX5 data');
+
+  const bars = $('#ix5-bars');
+  const metrics = all('#ix5-metric button');
+  const values = all('.ix5-values strong');
+  const fields = ['peak_measured_kw','avg_calc_kw','taper_onset_soc_pct'];
+  const display = (value,unit='') => value ? format(+value)+unit : '–';
+  const unit = index => index === 2 ? percent : ' kW';
+  const range = row => row.soc_start_pct+'–'+row.soc_end_pct;
+  const body = $('#ix5 tbody');
+  for (const row of stops) {
+    const tr = body.insertRow();
+    const date = new Date(row.date+'T'+row.time_as_logged);
+    const cells = [row.dc_ordinal_after_41, date.toLocaleDateString(language,{day:'numeric',month:'short'})+' '+row.time_as_logged,
+      display(row.dc_kwh_before_since_41), range(row), row.energy_bmw_kwh, row.minutes,
+      ...fields.map(key => display(row[key]))];
+    for (const value of cells) tr.insertCell().textContent = value;
+    const source = document.createElement('a');
+    source.href = row.video_url;
+    source.target = '_blank';
+    source.rel = 'noopener';
+    source.textContent = '#'+row.session+' ↗';
+    tr.insertCell().append(source);
+  }
+
+  function selectStop() {
+    const n = ix5Stop.valueAsNumber;
+    const row = stops[n-1];
+    $('#ix5-index').value = n+' / '+stops.length;
+    const data = [display(row.dc_kwh_before_since_41,' kWh'),
+      ...fields.map((key,i) => display(row[key],unit(i))),
+      range(row)+percent, row.energy_bmw_kwh+' kWh · '+row.minutes+' min'];
+    values.forEach((element,i) => element.textContent = data[i]);
+    ix5Stop.setAttribute('aria-valuetext','DC '+n+' / '+stops.length+', '+metrics[ix5Metric].textContent+' '+data[ix5Metric+1]+', '+values[0].firstChild.textContent+' '+data[0]);
+    stops.forEach((stop,i) => {
+      bars.children[i].classList.toggle('selected',i === n-1);
+      body.rows[i].classList.toggle('selected',i === n-1);
+    });
+  }
+
+  function drawStops(index) {
+    ix5Metric = index;
+    const max = index === 2 ? 40 : 400;
+    bars.replaceChildren();
+    stops.forEach((stop,i) => {
+      const col = document.createElement('div');
+      const value = stop[fields[index]];
+      const fill = document.createElement('i');
+      fill.hidden = !value;
+      const label = document.createElement('b');
+      const number = document.createElement('span');
+      col.className = i === 5 ? 'uncertain' : i >= 6 ? 'limited' : 'normal';
+      col.style.setProperty('--level',100*Number(value)/max+'%');
+      label.textContent = value ? Math.round(+value) : '–';
+      number.textContent = i+1;
+      col.append(fill,label,number);
+      bars.append(col);
+    });
+    const scale = document.createElement('div');
+    scale.className = 'ix5-scale';
+    for (let i=4; i>=0; i--) {
+      const label = document.createElement('span');
+      label.textContent = i === 4 ? max+unit(index) : max*i/4;
+      scale.append(label);
+    }
+    bars.append(scale);
+    selectStop();
+  }
+  bars.onclick = event => {
+    const rect = bars.getBoundingClientRect();
+    ix5Stop.value = 1+Math.floor(stops.length*(event.clientX-rect.left)/rect.width);
+    selectStop();
+    ix5Stop.focus({preventScroll:true});
+  };
+  ix5Stop.oninput = selectStop;
+  setupSwitch('#ix5-metric',drawStops);
+  metrics[ix5Metric].click();
+  $('#ix5-panel').hidden = false;
+}
+
 function time(min) {
   return min < 60 ? min+' min' : Math.floor(min/60)+' h'+(min%60 ? ' '+min%60+' min' : '');
 }
@@ -446,7 +539,7 @@ $('#copy').onclick = async () => {
 // across a language change in this tab, without embedding it in shared URLs.
 const languageLinks = all('.languages a');
 const stateKey = 'ix3.switch';
-const fields = [stops,slow,duration,sessions];
+const fields = [stops,slow,duration,sessions,ix5Stop];
 function syncLanguageLinks() {
   for (const link of languageLinks) link.hash = location.hash;
 }
@@ -469,6 +562,7 @@ try {
     });
     all('#axis button')[state.mode].click();
     all('#metric button')[state.metric ?? 0].click();
+    ix5Metric = state.ix5Metric ?? 0;
     if (state.method) $('#method').click();
     all('details').forEach((item,i) => item.open = !!state.details[i]);
     if (state.section) {
@@ -484,15 +578,21 @@ languageLinks.forEach(link => link.addEventListener('click', event => {
     return;
   }
   trackSection();
-  const section = window.scrollY < 120 ? null : $('nav a[aria-current]')?.hash.slice(1);
+  const ix5Bounds = $('#ix5').getBoundingClientRect();
+  const inIx5 = ix5Bounds.top <= 130 && ix5Bounds.bottom > 130;
+  const section = inIx5 ? 'ix5' : window.scrollY < 120 ? null : $('nav a[aria-current]')?.hash.slice(1);
   if (section) link.hash = section;
   else link.hash = '';
   try {
     sessionStorage.setItem(stateKey, JSON.stringify({
       target:link.lang, saved:Date.now(), section, values:fields.map(field => field.value),
       mode, positions:axes.map(scale => scale.value), lines:enabled,
-      metric,
+      metric, ix5Metric,
       method:!$('#method-text').hidden, details:all('details').map(item => item.open)
     }));
   } catch {}
 }));
+
+loadIx5().catch(() => {
+  $('#ix5-error').hidden = false;
+});
